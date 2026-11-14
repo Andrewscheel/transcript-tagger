@@ -25,10 +25,6 @@
     {
       "speaker": "agent",
       "text": "Please say your account id, or tell me what the call is about."
-    },
-    {
-      "speaker": "customer",
-      "text": "um is the box in the hall supposed to be blinking red like that or is it the other light no sorry my son has the phone never mind"
     }
   ]
 }
