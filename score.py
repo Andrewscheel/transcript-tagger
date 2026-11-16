@@ -5,10 +5,10 @@ from pathlib import Path
 
 LABELS_FILE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data") / "labels.csv"
 RESULTS_FILE = Path("results.json")
-#RESULTS_FILE = Path("results_missing_test.json")
+
 
 def load_labels(path):
-    """Read labels.csv and return a dict like {"T101": {"intent": "...", "outcome": "..."}, ...}"""
+    """Read labels.csv and return a dict like {"T101": {"intent": "...", "disposition": "..."}, ...}"""
 
     labels = {}
     with open(path, encoding="utf-8", newline="") as f:
@@ -38,6 +38,7 @@ def pct(correct, total):
     """Util - percent with safe divide"""
     return correct / total * 100 if total else 0.0
 
+
 def main():
     matched_count_total = 0
     matched_count_disposition = 0
@@ -54,14 +55,14 @@ def main():
             missing_count += 1
             continue
         
-        label_intent, label_second_intent = split_intent(labels[call_id]["intent"])
         label = labels[call_id]
+        label_intent, label_second_intent = split_intent(label["intent"])
         
         result = results[call_id]
 
         primary_ok = label_intent == result["intent"]
         secondary_ok = label_second_intent == result["secondary_intent"]
-        disposition_ok = labels[call_id]["disposition"] == result["disposition"]    
+        disposition_ok = label["disposition"] == result["disposition"]    
 
         if primary_ok:
             matched_count_primary += 1
@@ -76,8 +77,8 @@ def main():
         if disposition_ok:
             matched_count_disposition += 1
         else:
-             print(f"Call ID:{call_id}: Mismatch - L Disposition: {label['disposition']}\t\t\t- R Disposition: {result['disposition']}")
-
+            print(f"Call ID:{call_id}: Mismatch - L Disposition: {label['disposition']}\t\t\t- R Disposition: {result['disposition']}")
+ 
         if primary_ok and secondary_ok and disposition_ok:
             matched_count_total += 1 
         
