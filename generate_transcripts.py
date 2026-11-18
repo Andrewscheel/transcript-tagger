@@ -17,7 +17,7 @@ COMPANY = "a generic telecom and internet provider (do not name a real company)"
 LIMIT = None
 MAX_TOKENS = 8000  # max for claude-haiku-5-5 is 8192, but we leave some room for the prompt
 
-# (intent, outcome, channel, difficulty, style, twist)
+# (intent, disposition, channel, difficulty, style, twist)
 PLAN = [
     ("order_status", "resolved", "voice", "clean", "ivr", "no_match"),
     ("order_status", "resolved", "chat", "clean", "ivr", ""),
@@ -29,16 +29,16 @@ PLAN = [
     ("service_outage", "queue_transfer", "voice", "clean", "ivr", "troubleshoot"),
     ("cancel_service", "escalated", "voice", "clean", "ivr", "retention_decline"),
     ("cancel_service", "exited_bot", "voice", "clean", "ivr", "no_match"),
-    ("plan_change", "resolved", "chat", "clean", "ivr", ""),
-    ("plan_change", "queue_transfer", "voice", "clean", "llm", ""),
+    ("plan_change+product_question", "resolved", "chat", "clean", "ivr", ""),
+    ("plan_change+product_question", "queue_transfer", "voice", "clean", "llm", ""),
     ("product_question", "resolved", "chat", "clean", "llm", ""),
     ("product_question", "exited_bot", "chat", "clean", "ivr", "no_match"),
     ("billing_dispute+plan_change", "queue_transfer", "voice", "multi_intent", "ivr", ""),
     ("order_status+billing_dispute", "escalated", "voice", "multi_intent", "ivr", "asks_agent"),
     ("account_access", "resolved", "chat", "ambiguous", "ivr", ""),
     ("cancel_service", "exited_queue", "voice", "ambiguous", "llm", ""),
-    ("none", "exited_bot", "voice", "no_intent", "ivr", "silent"),
-    ("none", "escalated", "voice", "no_intent", "ivr", "only_agent"),
+    ("no_match", "exited_bot", "voice", "no_intent", "ivr", "silent"),
+    ("agent", "escalated", "voice", "no_intent", "ivr", "only_agent"),
 ]
 
 STYLE_RULES = {

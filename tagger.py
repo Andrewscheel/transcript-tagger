@@ -1,6 +1,7 @@
 import json
-from pathlib import Path
+import pandas as pd
 
+from pathlib import Path
 from anthropic import Anthropic
 from dotenv import load_dotenv
 
@@ -10,6 +11,7 @@ client = Anthropic()
 MODEL = "claude-haiku-5-5"
 DATA_DIR = Path("data")
 RESULTS_FILE = Path("results.json")
+CSV_FILE = Path("results.csv")
 
 # Set to a small number while testing, or None to tag everything.
 LIMIT = None
@@ -48,15 +50,15 @@ def format_transcript(transcript):
 def build_prompt(transcript_text):
     """Build the instructions sent to the model. This is the important part."""
 
-    return f"""you are an acting as a data scientist tagging a customer service transcript from voice and digital/chatbot channels.
+    return f"""you are acting as a data scientist tagging a customer service transcript from voice and digital/chatbot channels.
 
-Choose the customers intent from this list: {", ".join(INTENTS)}
+Choose the customer's intent from this list: {", ".join(INTENTS)}
 - order_status: customer is looking for status or information about their order
 - billing_dispute: customer does not understand or feels that there is a problem with the bill
-- account_access: customer cant access or login to their account
-- service_outage: customer is reporting a that the service internet, phone, tv is not working
+- account_access: customer can't access or login to their account
+- service_outage: customer is reporting that the service internet, phone, tv is not working
 - cancel_service: customer wants to cancel one or all services
-- plan_change: customer want to change a plan or an option within a plan
+- plan_change: customer wants to change a plan or an option within a plan
 - product_question: customer has a question about a service 
 - no_match: did not match any of the other intents in the list. when customer text is [no_input]
 - agent: the customer's only request is to speak to a person, and no other request from the list is stated. If the customer states another request and also asks for an agent, use the other request as intent and do not use agent.
@@ -74,12 +76,10 @@ Assign a disposition for the session from this {", ".join(DISPOSITIONS) }
 - queue_transfer: The virtual agent routes the customer to a specific named team, department or queue.
 - exited_queue: customer in live agent queue exiting before getting a live agent.
 
-
-
-assign a sentiment for the session from this list {", ".join(SENTIMENTS)}
-- positive: good sessions from a cx perspective.
+Assign a sentiment for the session from this list {", ".join(SENTIMENTS)}
+- positive: customer is happy, positive, no frustration.
 - neutral: default. not positive or negative
-- negative: bad sessions from a cx perspective.
+- negative: customer shows frustration, repeats themselves, is unhappy.
 - give a short reason for the sentiment. one short sentence.
 
 summary: provide a summary of what happened in the call. one short sentence.
@@ -111,6 +111,7 @@ def tag_one(transcript):
 
     return json.loads(text)
 
+
 def main():
 
     files = sorted(DATA_DIR.glob("T1*.json"))
@@ -124,10 +125,20 @@ def main():
             print(f"{transcript['call_id']} - error: {error}")
             continue
         results[transcript["call_id"]] = result
-        
 
+    #empty results guard
+    if not results: 
+        print("no results, not writing")
+        return
+    
+    #write JSON
     with open(RESULTS_FILE, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
+
+    #write csv
+    df = pd.DataFrame.from_dict(results, orient="index")
+    df.index.name = "call_id"
+    df.to_csv(CSV_FILE, encoding="utf-8")
 
 if __name__ == "__main__":
     main()

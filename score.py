@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 LABELS_FILE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data") / "labels.csv"
-RESULTS_FILE = Path("results.json")
+RESULTS_FILE = Path("results_r5.json")
 
 
 def load_labels(path):

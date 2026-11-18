@@ -1,27 +1,27 @@
 {
   "T101": {
-    "summary": "Customer asked for the status of their order; the agent provided that the order shipped and should arrive Thursday, and the customer was satisfied.",
+    "summary": "Customer asked for the status of their order, provided the account ID, and was told order 48213 has shipped and arrives Thursday.",
     "intent": "order_status",
     "secondary_intent": null,
     "disposition": "resolved",
     "sentiment": "positive",
-    "sentiment_reason": "Customer's issue was answered quickly and they thanked the agent."
+    "sentiment_reason": "Customer thanked the agent and said the information helped."
   },
   "T102": {
-    "summary": "Customer asked for the status of a late order, and the agent confirmed order 48213 is out for delivery arriving by 6 pm today.",
+    "summary": "Customer asked about a late order, provided their account ID, and was told order 48213 is out for delivery and should arrive by 6 pm today.",
     "intent": "order_status",
     "secondary_intent": null,
     "disposition": "resolved",
-    "sentiment": "positive",
-    "sentiment_reason": "Customer's issue was quickly resolved with the information they needed and they thanked the agent."
+    "sentiment": "neutral",
+    "sentiment_reason": "Customer was mildly annoyed by the delay but ended the call thanking the agent and satisfied."
   },
   "T103": {
-    "summary": "Customer disputed a bill charged at $212.99 against a $69.99 plan, provided their account ID, and was transferred to a live agent after asking for one.",
+    "summary": "Customer disputed a bill charged 21299 against a 6999 plan, provided their account ID, and was transferred to a live agent.",
     "intent": "billing_dispute",
     "secondary_intent": null,
     "disposition": "escalated",
-    "sentiment": "negative",
-    "sentiment_reason": "Customer was frustrated by an incorrect charge that is far above their plan price and asked for it to be fixed."
+    "sentiment": "neutral",
+    "sentiment_reason": "Customer states the billing problem and asks for a fix in a matter-of-fact tone without clear frustration."
   },
   "T104": {
     "summary": "Customer disputed a $29 premium sports package charge they never ordered, and the virtual assistant removed it and issued a credit with reference number 73105.",
@@ -29,134 +29,134 @@
     "secondary_intent": null,
     "disposition": "resolved",
     "sentiment": "positive",
-    "sentiment_reason": "Customer's billing issue was resolved quickly and they expressed satisfaction with the speed of service."
+    "sentiment_reason": "Customer thanked the assistant and said the resolution was quick, showing no frustration at the end."
   },
   "T105": {
-    "summary": "Customer was locked out of their account and was helped by the agent after verifying their account ID, and they confirmed the login worked.",
+    "summary": "Customer was locked out of their account due to a password issue, provided their account ID, was verified by the agent, and regained access.",
     "intent": "account_access",
     "secondary_intent": null,
     "disposition": "resolved",
     "sentiment": "positive",
-    "sentiment_reason": "Customer's access issue was resolved quickly and they expressed thanks."
+    "sentiment_reason": "Customer thanked the agent and said the fix worked."
   },
   "T106": {
-    "summary": "Customer couldn't log in despite a recent password reset, provided their account ID, and was transferred to a live agent.",
+    "summary": "Customer couldn't log in despite a recent password reset, provided their account ID, and asked for an agent, so the bot transferred them to a live agent.",
     "intent": "account_access",
     "secondary_intent": null,
     "disposition": "escalated",
-    "sentiment": "neutral",
-    "sentiment_reason": "The customer stated the login problem clearly and was handed to a live agent without a long wait, though the issue remains unresolved."
+    "sentiment": "negative",
+    "sentiment_reason": "Customer is frustrated that a password reset an hour ago still fails and abruptly asks for an agent."
   },
   "T107": {
-    "summary": "Customer reported internet down since morning; agent ran outage check and troubleshooting steps (modem reboot, cable check), and service was restored.",
+    "summary": "Customer reported a complete internet outage, and after modem reboot and cable check by the virtual agent, service was restored.",
     "intent": "service_outage",
     "secondary_intent": null,
     "disposition": "resolved",
-    "sentiment": "positive",
-    "sentiment_reason": "Customer's issue was fixed and they ended the call thanking the agent."
+    "sentiment": "neutral",
+    "sentiment_reason": "Customer was mildly frustrated by the outage but ended with a thank you, so the tone stays neutral."
   },
   "T108": {
-    "summary": "Customer reported internet out since morning; the virtual agent found no area outage, walked through modem troubleshooting, failed to fix it, and transferred the customer to the technical team.",
+    "summary": "Customer reported an internet outage, the agent found no area outage, troubleshooting (modem reset and cable check) failed, and the customer was transferred to the technical team.",
     "intent": "service_outage",
     "secondary_intent": null,
     "disposition": "queue_transfer",
     "sentiment": "negative",
-    "sentiment_reason": "Customer's internet remained down after troubleshooting and they were transferred without a resolution."
+    "sentiment_reason": "Customer repeats that service is still down and their tone shows growing frustration after failed troubleshooting."
   },
   "T109": {
-    "summary": "Customer asked to cancel all services; the bot asked for a cancellation reason, the customer declined to give one, and the call was transferred to a live agent.",
+    "summary": "Customer asked to cancel their service completely, declined to give a reason, and was transferred to a live agent.",
     "intent": "cancel_service",
     "secondary_intent": null,
     "disposition": "escalated",
     "sentiment": "neutral",
-    "sentiment_reason": "Customer was brief and declined to give a reason but did not show frustration or dissatisfaction."
+    "sentiment_reason": "Customer is brief and matter-of-fact without showing frustration or happiness."
   },
   "T110": {
-    "summary": "Customer asked to cancel internet and phone service but got distracted and never provided the account ID, so the request was not completed.",
+    "summary": "Customer asked to cancel internet and phone service completely but was interrupted before providing an account ID, and did not return to the bot.",
     "intent": "cancel_service",
     "secondary_intent": null,
     "disposition": "exited_bot",
     "sentiment": "neutral",
-    "sentiment_reason": "The customer was interrupted and left without completing the request, with no clear frustration expressed."
+    "sentiment_reason": "Customer was briefly distracted by a call from his wife but showed no frustration or unhappiness."
   },
   "T111": {
-    "summary": "Customer switched to the 300 Mbps plan at $65/month, asked the price, and the change was confirmed on order 48213 to take effect on the 1st.",
+    "summary": "Customer switched to the 300 Mbps plan after asking its price, and the change was confirmed under order 48213.",
     "intent": "plan_change",
     "secondary_intent": "product_question",
     "disposition": "resolved",
     "sentiment": "positive",
-    "sentiment_reason": "Customer's plan change was completed quickly and they ended the session with thanks."
+    "sentiment_reason": "Customer thanked the agent and ended the conversation satisfied with the confirmed change."
   },
   "T112": {
-    "summary": "Customer asked to upgrade from the basic 100 Mbps plan to the 500 Mbps fiber plan and remove router rental, then asked about the monthly cost; the bot transferred them to the plan changes team.",
+    "summary": "Customer asked to upgrade from the basic 100 Mbps plan to the 500 Mbps fiber plan starting next billing date and remove router rental, then asked about the monthly cost; the bot transferred them to the plan changes team.",
     "intent": "plan_change",
     "secondary_intent": "product_question",
     "disposition": "queue_transfer",
     "sentiment": "neutral",
-    "sentiment_reason": "Customer stayed cooperative and got a transfer, but was left unsure about the cost."
+    "sentiment_reason": "Customer stays calm and cooperative, only asking a clarifying question about cost."
   },
   "T113": {
-    "summary": "Customer asked whether the 500 Mbps plan includes a mesh router, got coverage advice for their three-floor home, and was told to check the website or account billing for extra mesh unit pricing.",
+    "summary": "Customer asked whether the 500 Mbps plan includes a mesh router and about coverage and pricing for a three-floor home, and the virtual assistant answered and the customer thanked it.",
     "intent": "product_question",
     "secondary_intent": null,
     "disposition": "resolved",
     "sentiment": "positive",
-    "sentiment_reason": "Customer thanked the bot and said the answers were exactly what they needed."
+    "sentiment_reason": "Customer said 'perfect, that's what I needed' and thanked the assistant."
   },
   "T114": {
-    "summary": "Customer asked about no-contract internet plans, but the bot never answered and repeated its product question after the customer got distracted and the session ended.",
+    "summary": "Customer asked whether internet plans with no contract are available, but after an unclear reply and a bot prompt for the product, the session ended without an answer.",
     "intent": "product_question",
     "secondary_intent": null,
     "disposition": "exited_bot",
-    "sentiment": "negative",
-    "sentiment_reason": "The bot failed to answer the customer's plan question and repeated the same prompt without resolving anything."
+    "sentiment": "neutral",
+    "sentiment_reason": "Customer is casual and distracted with no frustration or positive comments."
   },
   "T115": {
-    "summary": "Customer reported being double charged about $45 on their bill and asked to switch to the Gig plan, but deferred the plan change; the virtual agent transferred them to the billing department queue.",
+    "summary": "Customer reported being double charged about $45 on this month's bill and asked to switch to the Gig plan; the bot verified the account ID and transferred them to the billing department queue.",
     "intent": "billing_dispute",
     "secondary_intent": "plan_change",
     "disposition": "queue_transfer",
     "sentiment": "neutral",
-    "sentiment_reason": "Customer raised a billing complaint, but the bot quickly collected the account ID and routed them to the right team."
+    "sentiment_reason": "Customer states the problem calmly with no frustration or repetition, though they are dealing with an unexpected charge."
   },
   "T116": {
-    "summary": "Customer asked about a delayed router order and an unexpected 49.99 bill charge; the bot gave the delivery status and then escalated the billing issue to a colleague after the customer asked for an agent.",
+    "summary": "Customer asked about a delayed router order (agent confirmed it is out for delivery) and disputed an unagreed $49.99 charge, then requested an agent, who escalated the call to a colleague for billing review.",
     "intent": "order_status",
     "secondary_intent": "billing_dispute",
     "disposition": "escalated",
     "sentiment": "negative",
-    "sentiment_reason": "Customer had to repeat their account ID and still has an unresolved billing charge they didn't agree to, so they asked for a person."
+    "sentiment_reason": "Customer disputes an unauthorized charge and abruptly asks for a human agent."
   },
   "T117": {
-    "summary": "Customer could not log in to their online account, and after providing their account ID and clearing their browser cache, the login worked.",
+    "summary": "Customer could not access their account on the website; the agent had them clear their browser cache and login succeeded.",
     "intent": "account_access",
     "secondary_intent": null,
     "disposition": "resolved",
     "sentiment": "positive",
-    "sentiment_reason": "Customer's login issue was fixed quickly and they ended the session with thanks."
+    "sentiment_reason": "Customer ends the call with a thank you and confirms the issue is fixed."
   },
   "T118": {
-    "summary": "Customer wanted to cancel their internet service, but abandoned the live agent queue after hearing a twelve-minute wait.",
+    "summary": "Customer asked to cancel their internet service, was placed in a live agent queue with a twelve-minute wait, and left before connecting.",
     "intent": "cancel_service",
     "secondary_intent": null,
     "disposition": "exited_queue",
     "sentiment": "negative",
-    "sentiment_reason": "Customer was frustrated with the long wait and left without getting help with the cancellation."
+    "sentiment_reason": "Customer expressed frustration with long-time payment and gave up on the twelve-minute wait."
   },
   "T119": {
-    "summary": "Customer provided no speech input in response to repeated prompts, so no request was identified.",
+    "summary": "Customer gave no input in response to repeated prompts, so the call ended without a stated request.",
     "intent": "no_match",
     "secondary_intent": null,
     "disposition": "exited_bot",
     "sentiment": "neutral",
-    "sentiment_reason": "Customer gave no input, so there is no clear positive or negative signal."
+    "sentiment_reason": "Customer provided no speech or words, so no emotion is expressed."
   },
   "T120": {
-    "summary": "Customer asked to speak to an agent, and the virtual agent transferred them to a colleague without stating a specific request.",
+    "summary": "Customer asked to speak to an agent, and the virtual agent transferred them to a colleague without naming a specific team.",
     "intent": "agent",
     "secondary_intent": null,
     "disposition": "escalated",
     "sentiment": "neutral",
-    "sentiment_reason": "Customer made a brief request for an agent with no visible frustration or satisfaction."
+    "sentiment_reason": "Customer made a single neutral request for a live agent with no frustration or positive language."
   }
 }
