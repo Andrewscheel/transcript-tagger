@@ -4,6 +4,8 @@ import pandas as pd
 from pathlib import Path
 from anthropic import Anthropic
 from dotenv import load_dotenv
+from typing import Literal
+from pydantic import BaseModel, ValidationError, ConfigDict
 
 load_dotenv()
 client = Anthropic()
@@ -12,6 +14,9 @@ MODEL = "claude-haiku-5-5"
 DATA_DIR = Path("data")
 RESULTS_FILE = Path("results.json")
 CSV_FILE = Path("results.csv")
+
+#for api reply validation
+MAX_ATTEMPTS = 3
 
 # Set to a small number while testing, or None to tag everything.
 LIMIT = None
@@ -25,6 +30,17 @@ DISPOSITIONS = [
     "resolved", "escalated", "exited_bot", "queue_transfer", "exited_queue",
 ]
 SENTIMENTS = ["positive", "neutral", "negative"]
+
+
+class TagResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    intent: Literal[tuple(INTENTS)]
+    disposition: Literal[tuple(DISPOSITIONS)]
+    sentiment: Literal[tuple(SENTIMENTS)]
+    summary: str
+    sentiment_reason: str
+    #rules say that secondary intent can not be no_match or agent
+    secondary_intent: Literal[tuple(i for i in INTENTS if i not in {"no_match", "agent"})] | None
 
 
 def load_transcript(path):
@@ -96,20 +112,32 @@ def tag_one(transcript):
     """Send one transcript to the model and return the parsed result dict."""
 
     prompt = build_prompt(format_transcript(transcript))
-    response = client.messages.create(
-        model=MODEL,
-        max_tokens=MAX_TOKENS,
-        messages=[{"role": "user", "content": prompt}],
-    )
-    if response.stop_reason == "max_tokens":
-        raise ValueError("reply was cut off by max_tokens")
-    
-    text = "".join(b.text for b in response.content if b.type == "text").strip()
-    if text.startswith("```"):
-        text = text.split("\n", 1)[1]
-        text = text.rsplit("```", 1)[0]
 
-    return json.loads(text)
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:            
+
+            response = client.messages.create(
+                model=MODEL,
+                max_tokens=MAX_TOKENS,
+                messages=[{"role": "user", "content": prompt}],
+            )
+            if response.stop_reason == "max_tokens":
+                raise ValueError("reply was cut off by max_tokens")
+            
+            text = "".join(b.text for b in response.content if b.type == "text").strip()
+            if text.startswith("```"):
+                text = text.split("\n", 1)[1]
+                text = text.rsplit("```", 1)[0]
+
+            tagged_result = TagResult.model_validate_json(text).model_dump()
+            return tagged_result
+        
+        except (ValidationError, ValueError) as error:
+            print(f"attempt {attempt} failed: {error}")
+            if attempt == MAX_ATTEMPTS:
+                raise
+
+
 
 
 def main():
