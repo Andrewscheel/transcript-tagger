@@ -1,21 +1,19 @@
-import sys
 import csv
 import json
 from pathlib import Path
-
-LABELS_FILE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data") / "labels.csv"
-RESULTS_FILE = Path("results.json")
+import argparse
 
 
 def load_labels(path):
     """Read labels.csv and return a dict like {"T101": {"intent": "...", "disposition": "..."}, ...}"""
 
     labels = {}
+
     with open(path, encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         for row in reader:
             labels[row["call_id"]] = row
-    
+        
     return labels
 
 
@@ -40,14 +38,20 @@ def pct(correct, total):
 
 
 def main():
+
+    parser = argparse.ArgumentParser(description="Compare and score a Labels.csv and Results.json")
+    parser.add_argument("--labels", default=Path("data") / "labels.csv", help="Labels file (default: ./data/labels.csv)")
+    parser.add_argument("--results", default=Path("results.json"), help="Results File from tagger.py (default: results.json)")
+    args = parser.parse_args()
+
+    labels = load_labels(Path(args.labels))
+    results = load_results(Path(args.results))
+
     matched_count_total = 0
     matched_count_disposition = 0
     matched_count_secondary = 0 
     matched_count_primary = 0
     missing_count = 0
-
-    labels = load_labels(LABELS_FILE)
-    results = load_results(RESULTS_FILE)
 
     for call_id in labels:
         if call_id not in results:
