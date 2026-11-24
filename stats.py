@@ -20,7 +20,7 @@ def count_turns(transcript):
     return customer_count, agent_count
 
 if __name__ == "__main__":
-    paths = sorted(Path("data").glob("*.json"))
+    paths = sorted(Path("data").glob("T*.json"))
     for file in paths:
 
         transcript = load_transcript(file)
