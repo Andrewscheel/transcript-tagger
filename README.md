@@ -39,7 +39,11 @@ compare_runs.py         -> how much sentiment changes between runs
 
 ## Architecture
 
-[Architecture diagram (PDF)](docs/architecture.pdf). Claude drew the diagram at my request. I made one edit, adding the return arrow from the Claude API back to `generate_transcripts.py`, so it shows the model writing the test data as well as tagging it.
+[Architecture diagram (PDF)](docs/architecture.pdf). Claude drew the diagram at my request. I made multiple edits.
+- adding arrows going back and forth from the Python processes and the Claude API
+- organizing and grouping the functions within the Python scripts
+- organizing the layout
+- Colouring each part
 
 ## Running it
 
